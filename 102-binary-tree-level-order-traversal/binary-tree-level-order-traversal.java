@@ -1,26 +1,27 @@
-/**
- * Definition for a binary tree node.
- * public class TreeNode {
- *     int val;
- *     TreeNode left;
- *     TreeNode right;
- *     TreeNode() {}
- *     TreeNode(int val) { this.val = val; }
- *     TreeNode(int val, TreeNode left, TreeNode right) {
- *         this.val = val;
- *         this.left = left;
- *         this.right = right;
- *     }
- * }
- */
+
 class Solution {
+
+    class Pair{
+        int level;
+        TreeNode root;
+        Pair(int level, TreeNode root){
+            this.level = level;
+            this.root = root;
+        }
+    }
+
     public List<List<Integer>> levelOrder(TreeNode root) {
         List<List<Integer>> ans = new ArrayList<>();
+        
         int levels =0;
         levels = findLevels(root);
         for(int i=0; i<levels; i++){
-            ans.add( print(root, 0, i, new ArrayList<>()) );
+            ans.add( new ArrayList<>() );
         }
+        print(root, ans);
+        // for(int i=1; i<levels; i++){
+            
+        // }
         return ans;
     }
 
@@ -29,17 +30,20 @@ class Solution {
         return 1+Math.max(findLevels(root.left),  findLevels(root.right));
     }
 
-    List<Integer> print(TreeNode root, int level, int curr, List<Integer> list){
-        if(root==null) return list;
+    void print(TreeNode root, List<List<Integer>> ans){
+        Deque<Pair> que = new ArrayDeque<>();
+        if(root!=null) que.add(new Pair(0, root));
 
-        if(curr==level){
-            list.add(root.val);
-            return list;
+        while(!que.isEmpty()){
+            Pair pair = que.remove();
+            TreeNode node = pair.root;
+            int lvl = pair.level;
+
+            ans.get(lvl).add(node.val);
+
+            if(node.left != null) que.add(new Pair(lvl+1, node.left));
+            if(node.right != null) que.add(new Pair(lvl+1, node.right));
         }
 
-        print(root.left, level+1, curr, list);
-        print(root.right, level+1, curr, list);
-
-        return list;
     }
 }
