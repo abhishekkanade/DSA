@@ -23,7 +23,7 @@ class Solution {
 
         int left = count(root.left);
         int right = count(root.right);
-        if(left-right>1 || left-right < -1) return false;
+        if(Math.abs(left-right) > 1) return false;
         return (check(root.left) && check(root.right));
 
     }
