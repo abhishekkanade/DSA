@@ -15,23 +15,18 @@
  */
 class Solution {
 
-    static boolean flag;
-
     public boolean hasPathSum(TreeNode root, int targetSum) {
-        int sum=0;
-        flag=false;
-        find(root, sum, targetSum);
-        System.out.print(sum);
-        return flag;
+        return find(root, 0, targetSum);
     }
 
-    void find(TreeNode root, int sum, int targetSum){
-        if(root==null) return;
+    boolean find(TreeNode root, int sum, int targetSum){
+        if(root==null) return false;
 
-        find(root.left, sum+root.val, targetSum);
-        find(root.right, sum+root.val, targetSum);
+        sum += root.val;
+        if(root.left==null && root.right==null) return sum==targetSum;
+        return (find(root.left, sum, targetSum) || find(root.right, sum,targetSum));
 
-        if((root.left==null && root.right==null) && ((sum+root.val)==targetSum)) flag=true; 
+         
         
     }
 
