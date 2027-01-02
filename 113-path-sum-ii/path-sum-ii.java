@@ -27,13 +27,23 @@ class Solution {
         list.add(root.val);
         sumLeft -= root.val;
 
-        if((root.left==null && root.right==null) && (sumLeft==0)) ans.add(list); 
+        if(root.left==null && root.right==null){
+            if(sumLeft==0){ 
+                ans.add(new ArrayList<>(list) );
+            }
+             list.remove(list.size()-1);
+            return;
+        } 
 
-        ArrayList<Integer> list1 = new ArrayList<>(list);
-        ArrayList<Integer> list2 = new ArrayList<>(list);
+// without backtracking
+        // ArrayList<Integer> list1 = new ArrayList<>(list);
+        // ArrayList<Integer> list2 = new ArrayList<>(list);
 
-        traverse(root.left, list1, ans, sumLeft);
-        traverse(root.right, list2, ans, sumLeft);
 
+        traverse(root.left, list, ans, sumLeft);
+        traverse(root.right, list, ans, sumLeft);
+
+        // WITH BACKTRACKING
+        list.remove(list.size()-1);
     }
 }
