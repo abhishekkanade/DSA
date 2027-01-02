@@ -24,9 +24,10 @@ class Solution {
 
         sum += root.val;
         if(root.left==null && root.right==null) return sum==targetSum;
+
         return (find(root.left, sum, targetSum) || find(root.right, sum,targetSum));
 
-         
+    
         
     }
 
